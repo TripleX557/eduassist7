@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EduAssist — Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <!-- Consider adding a modern font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', Arial, sans-serif; background: #f8fafc; color: #222; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #e5e7eb; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo img { width: 48px; height: 48px; border-radius: 12px; }
+    .brand-title { font-weight: 700; color: #2563eb; }
+    .note-small { font-size: 0.95em; color: #64748b; }
+    .nav { display: flex; gap: 24px; }
+    .nav a { text-decoration: none; color: #222; font-weight: 500; padding: 8px 16px; border-radius: 6px; transition: background 0.2s; }
+    .nav a.cta { background: #2563eb; color: #fff; }
+    .nav a:hover { background: #e0e7ff; }
+    .hero { text-align: center; padding: 48px 0 24px 0; background: linear-gradient(90deg,#e0e7ff 0%,#f8fafc 100%); border-radius: 16px; }
+    .headline { font-size: 2.2em; font-weight: 700; margin-bottom: 12px; color: #1e293b; }
+    .sub { font-size: 1.1em; color: #475569; margin-bottom: 8px; }
+    .row { display: flex; gap: 16px; justify-content: center; align-items: center; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 12px 28px; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; }
+    .btn.ghost { background: #fff; color: #2563eb; border: 2px solid #2563eb; }
+    .btn.ghost:hover { background: #e0e7ff; }
+    .grid.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+    .card { background: #fff; border-radius: 14px; box-shadow: 0 2px 12px rgba(30,41,59,0.06); padding: 28px 22px; display: flex; flex-direction: column; align-items: flex-start; }
+    .pill { background: #e0e7ff; color: #2563eb; font-weight: 600; border-radius: 999px; padding: 4px 16px; font-size: 0.95em; margin-bottom: 8px; }
+    .price { font-size: 1.05em; font-weight: 500; color: #0ea5e9; margin-top: 8px; }
+    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 1em; color: #64748b; }
+    .footer .row { gap: 12px; }
+    .footer .pill { background: #e0e7ff; color: #2563eb; padding: 4px 12px; border-radius: 999px; font-size: 0.95em; margin-left: 8px; text-decoration: none; }
+    @media (max-width: 700px) {
+      .container { padding: 8px; }
+      .header { flex-direction: column; gap: 12px; }
+      .nav { gap: 12px; }
+      .hero { padding: 32px 0 16px 0; }
+      .grid.services { grid-template-columns: 1fr; }
+    }
+    .how-it-works-section { margin-top: 32px; }
+    .example-summary {
+      font-size: 0.95em;
+      color: #64748b;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header" role="banner">
+      <div class="logo">
+        <img src="assets/logo.png" alt="EduAssist logo" />
+          <div class="brand-title">EduAssist</div>
+          <div class="brand-title-alt">EduAssist</div>
+          <div class="note-small">Academic help for students & lecturers</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="services.html">Services</a>
+        <a href="booking.html" class="cta">Book</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="hero" aria-label="Hero">
+        <h1 class="headline">Fast, reliable academic support — students & lecturers</h1>
+        <p class="sub">No accounts. Book anonymously, pay securely online, upload your payment proof, and continue to WhatsApp to confirm.</p>
+        <div class="row mt-16">
+          <a href="booking.html" class="btn" role="button">Book a Service</a>
+          <a href="services.html" class="btn ghost" role="button">See Services</a>
+        </div>
+        <div class="row mt-16" style="justify-content:center; margin-top:18px;">
+          <button class="btn" style="background:#16a34a; color:#fff; border:none; margin-right:10px;" disabled title="Demo only">Pay Securely (Paystack/Flutterwave)</button>
+          <span style="color:#64748b; font-size:0.98em;">(Coming soon: Pay directly on site!)</span>
+        </div>
+      </section>
+      <!-- Testimonials Section -->
+      <section class="card mt-24 testimonials-section" aria-label="Testimonials">
+        <h3 style="margin-bottom:12px;">What Our Users Say</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:18px;">
+          <blockquote style="flex:1 1 260px; background:#f1f5f9; border-radius:10px; padding:18px 16px; margin:0;">
+            <div style="font-size:1.05em; color:#334155; margin-bottom:8px;">“EduAssist helped me finish my project on time. The process was so easy and the support was fast!”</div>
+            <div style="font-size:0.98em; color:#64748b;">— Ada, Student</div>
+          </blockquote>
+          <blockquote style="flex:1 1 260px; background:#f1f5f9; border-radius:10px; padding:18px 16px; margin:0;">
+            <div style="font-size:1.05em; color:#334155; margin-bottom:8px;">“I got clear, concise summaries for my exams. Highly recommend for busy students.”</div>
+            <div style="font-size:0.98em; color:#64748b;">— Chinedu, Student</div>
+          </blockquote>
+          <blockquote style="flex:1 1 260px; background:#f1f5f9; border-radius:10px; padding:18px 16px; margin:0;">
+            <div style="font-size:1.05em; color:#334155; margin-bottom:8px;">“The grading support saved me hours. Very professional and confidential.”</div>
+            <div style="font-size:0.98em; color:#64748b;">— Dr. Ikechukwu, Lecturer</div>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="card mt-24 faq-section" aria-label="FAQ">
+        <h3 style="margin-bottom:12px;">Frequently Asked Questions</h3>
+        <dl style="font-size:1.08em; color:#334155;">
+          <dt style="font-weight:600; margin-top:12px;">How do I pay for a service?</dt>
+          <dd style="margin-bottom:8px; color:#475569;">You can pay securely online via Paystack/Flutterwave or by bank transfer. Payment instructions are provided during booking.</dd>
+          <dt style="font-weight:600; margin-top:12px;">Can I request revisions?</dt>
+          <dd style="margin-bottom:8px; color:#475569;">Yes! We offer free minor revisions within 48 hours of delivery. Major changes may incur a small fee.</dd>
+          <dt style="font-weight:600; margin-top:12px;">How fast is delivery?</dt>
+          <dd style="margin-bottom:8px; color:#475569;">Most tasks are delivered within 24–72 hours, depending on complexity. You'll get a timeline estimate after booking.</dd>
+          <dt style="font-weight:600; margin-top:12px;">Is my information confidential?</dt>
+          <dd style="margin-bottom:8px; color:#475569;">Absolutely. All requests are handled with strict confidentiality. We never share your details or work with third parties.</dd>
+        </dl>
+      </section>
+
+      <!-- User Dashboard/History Placeholder -->
+      <section class="card mt-24 dashboard-section" aria-label="User Dashboard">
+        <h3 style="margin-bottom:12px;">Your Orders &amp; History <span style="font-size:0.7em; color:#64748b;">(coming soon)</span></h3>
+        <p style="color:#475569; font-size:1.05em;">Soon, you’ll be able to track your bookings, see order status, and view your service history by entering your email address. Stay tuned!</p>
+      </section>
+
+      <section class="card mt-24 how-it-works-section" aria-label="How It Works">
+      <section class="card mt-24" aria-label="How It Works" style="margin-top:32px;">
+        <h3 style="margin-bottom:12px;">How It Works</h3>
+        <ol style="font-size:1.08em; color:#334155; padding-left:20px;">
+          <li style="margin-bottom:8px;"><strong>1. Choose a service</strong> — Select the academic help you need.</li>
+          <li style="margin-bottom:8px;"><strong>2. Pay booking fee</strong> — Secure your slot with a quick online payment.</li>
+          <li style="margin-bottom:8px;"><strong>3. Upload payment proof</strong> — Instantly upload your receipt or screenshot.</li>
+          <li><strong>4. Chat &amp; confirm</strong> — Get connected to a specialist via WhatsApp for fast confirmation and next steps.</li>
+        </ol>
+        <div style="margin-top:10px; color:#64748b; font-size:0.98em;">Simple, transparent, and fast — no accounts or logins required.</div>
+      </section>
+
+      <section class="grid services" aria-label="Services">
+
+        <article class="card" aria-labelledby="service1">
+          <div class="pill">For Students</div>
+          <h3 id="service1">Assignment Help</h3>
+          <p class="sub">Custom assignment support aligned to your course.</p>
+          <div class="price">
+            <strong>Packages:</strong><br>
+            <span style="color:#0ea5e9;">Basic: ₦1,500 – 1,800 (Booking fee)</span> <br>
+          </div>
+          <div class="row mt-12">
+            <button data-service-card="Assignment Help" data-amount-card="1500" class="btn" aria-label="Choose Assignment Help">Choose</button>
+            <a href="services.html" class="btn ghost" role="button">Details</a>
+          </div>
+        </article>
+
+
+        <article class="card" aria-labelledby="service2">
+          <div class="pill">For Students</div>
+          <h3 id="service2">Notes & Summaries</h3>
+          <div class="price">
+            <strong>Packages:</strong><br>
+            <span class="price-basic">Basic: ₦1,500 (Booking fee)</span> <br>
+            
+          </div>
+          <div class="row mt-12">
+            <button data-service-card="Notes & Summaries" data-amount-card="1500" class="btn" aria-label="Choose Notes & Summaries">Choose</button>
+            <a href="services.html" class="btn ghost" role="button">Details</a>
+          </div>
+        </article>
+
+
+        <article class="card" aria-labelledby="service3">
+          <div class="pill">For Lecturers</div>
+          <h3 id="service3">Grading & Admin Support</h3>
+          <p class="sub">Rubrics, CSV collation, and bulk grading help.</p>
+          <div class="price">
+            <strong>Packages:</strong><br>
+            <span style="color:#0ea5e9;">Basic: ₦1,500</span> <br>
+          </div>
+          <div class="row mt-12">
+            <button data-service-card="Grading & Admin Support" data-amount-card="1500" class="btn" aria-label="Choose Grading & Admin Support">Choose</button>
+            <a href="services.html" class="btn ghost" role="button">Details</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="card mt-28" aria-label="Why EduAssist">
+        <h3>Why EduAssist?</h3>
+        <p class="sub">Professional, discreet, and focused on results. No accounts — just quick bookings and direct chat.</p>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="row justify-between">
+        <div>© <span id="year"></span> Triple X enterprices</div>
+        <div class="row">
+          <a data-wa class="pill" href="#" aria-label="WhatsApp">WhatsApp</a>
+          <a data-tg class="pill" href="#" aria-label="Telegram">Telegram</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

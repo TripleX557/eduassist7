@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EduAssist — Booking</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <img src="assets/logo.png" alt="EduAssist logo">
+        <div>
+          <div class="brand-title">EduAssist</div>
+          <div class="note-small">Book anonymously — bank transfer only</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="booking.html" class="cta">Book</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Book Anonymously</h2>
+        <p class="sub">Fill the form below. Booking fee is ₦1,500. After transfer, upload a screenshot of your payment and continue to WhatsApp to confirm.</p>
+
+        <form id="bookingForm">
+          <div class="mb-8">
+            <label class="note-small">Preferred Name (optional)</label><br>
+            <input id="name" class="input" placeholder="Anonymous">
+          </div>
+
+          <div class="mb-8">
+            <label class="note-small" for="service">Service</label><br>
+            <select id="service" class="input" title="Select a service">
+              <option value="">Select service…</option>
+              <option data-amount="1500" value="Assignment Help">Assignment Help</option>
+              <option data-amount="1500" value="Notes & Summaries">Notes & Summaries</option>
+              <option data-amount="1500" value="Project/Research Support">Project/Research Help</option>
+              <option data-amount="1500" value="Exam Prep/Tutorials">Exams Help</option>
+              <option data-amount="1500" value="Grading & Admin Support">Grading & Admin Support</option>
+            </select>
+          </div>
+
+          <div class="flex-row mb-8">
+            <div class="flex-1">
+              <label class="note-small">Booking Fee (₦)</label><br>
+              <input id="amount" class="input" type="number" value="1500" min="1500" title="Booking Fee" placeholder="Enter booking fee">
+            </div>
+            <div class="flex-1">
+              <label class="note-small">Preferred Date</label><br>
+              <input id="date" class="input" type="date" title="Select your preferred date" placeholder="Select date">
+            </div>
+          </div>
+
+          <div style="margin-bottom:8px">
+            <label class="note-small">Preferred Time</label><br>
+            <input id="time" class="input" type="time" title="Select your preferred time" placeholder="Select time">
+          </div>
+
+          <div style="margin-bottom:8px">
+            <label class="note-small">Notes</label><br>
+            <textarea id="notes" class="input" rows="3" placeholder="Brief description..."></textarea>
+          </div>
+
+          <div style="margin-bottom:8px">
+            <label class="note-small">Upload payment proof (screenshot)</label><br>
+            <input id="proof" type="file" class="input" accept="image/*">
+            <div style="margin-top:8px" class="row">
+              <button type="button" id="previewProofBtn" class="btn ghost">Preview</button>
+            </div>
+            <img id="proofPreview" class="file-preview hidden" alt="proof preview">
+          </div>
+
+          <div style="margin-top:12px" class="row">
+            <button class="btn" type="submit">Submit & Show Payment Info</button>
+            <a href="contact.html" class="btn ghost">Contact</a>
+          </div>
+        </form>
+
+        <!-- Contact & Support Section -->
+        <!-- Security & Trust Signals Section -->
+        <section class="card mt-24 trust-section" aria-label="Security & Trust" style="margin-top:24px; text-align:center;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+            <div style="font-size:1.2em; color:#16a34a; font-weight:600;">
+              <span style="font-size:1.5em; vertical-align:middle;">&#128274;</span> Secure Payment
+            </div>
+            <div style="font-size:1em; color:#64748b;">Your data and payments are protected with SSL encryption.</div>
+            <div style="margin-top:8px;">
+              <a href="terms.html" style="color:#2563eb; margin-right:16px;">Terms of Service</a>
+              <a href="#" style="color:#2563eb; margin-right:16px;">Privacy Policy</a>
+              <a href="#" style="color:#2563eb;">Refund Policy</a>
+            </div>
+            <div style="margin-top:10px;">
+              <img src="assets/logo.png" alt="SSL Secured" style="height:32px; border-radius:6px; margin-right:8px; vertical-align:middle;">
+              <span style="color:#64748b; font-size:0.98em;">SSL Secured</span>
+            </div>
+          </div>
+        </section>
+        <section class="card mt-24 support-section" aria-label="Contact & Support" style="margin-top:24px;">
+          <h3>Need Help? Contact Us</h3>
+          <ul style="color:#334155; font-size:1.08em; margin-bottom:10px;">
+            <li><strong>Email:</strong> <a href="mailto:support@eduassist.com" style="color:#2563eb;">support@eduassist.com</a></li>
+            <li><strong>WhatsApp:</strong> <a href="#" data-wa style="color:#16a34a; font-weight:600;">Chat on WhatsApp</a></li>
+            <li><strong>Telegram:</strong> <a href="#" data-tg style="color:#229ed9; font-weight:600;">Message on Telegram</a></li>
+          </ul>
+          <div style="margin-top:10px; color:#64748b; font-size:0.98em;">Live chat and chatbot support coming soon for instant answers!</div>
+        </section>
+
+        <div id="summary" class="card hidden" style="margin-top:16px">
+          <h3>Summary</h3>
+          <pre id="summaryContent" style="white-space:pre-wrap"></pre>
+          <div class="divider" style="height:1px; background:#eef2ff; margin:12px 0"></div>
+          <div data-bank-name>
+            <h4>Bank Transfer</h4>
+            <p class="notice">Transfer <strong>₦<span data-fee></span></strong> to:</p>
+            <ul class="sub">
+              <li><strong>Bank:</strong> <span data-bank></span></li>
+              <li><strong>Account Name:</strong> <span data-acct-name></span></li>
+              <li><strong>Account Number:</strong> <span data-acct-no></span></li>
+            </ul>
+            <p class="note-small">After transfer, upload screenshot and click "Continue to WhatsApp" to send your booking and proof.</p>
+          </div>
+
+          <div style="margin-top:12px" class="row">
+            <button id="whatsappContinue" class="btn success">Continue to WhatsApp</button>
+            <a id="openTelegram" data-tg class="btn ghost">Open Telegram</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="row" style="justify-content:space-between">
+        <div>© <span id="year"></span> EduAssist</div>
+        <div class="row">
+          <a data-wa class="pill">WhatsApp</a>
+          <a data-tg class="pill">Telegram</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
